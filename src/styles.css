@@ -1,0 +1,73 @@
+:root {
+  --fondo: #f5f6f8; --tarjeta: #fff; --texto: #1c2430; --suave: #6b7686;
+  --borde: #e2e6ec; --primario: #3b5bdb; --peligro: #c92a2a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #14171c; --tarjeta: #1d2128; --texto: #e8ebf0; --suave: #9aa5b5;
+    --borde: #2d333d; --primario: #7c93ff; --peligro: #ff7b7b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.5; }
+h1 { font-size: 1.6rem; margin: .5rem 0; } h2 { font-size: 1.15rem; margin: 0; } h3 { font-size: .95rem; margin: 0 0 .5rem; color: var(--suave); }
+
+.pagina { max-width: 760px; margin: 0 auto; padding: 1rem; }
+.centro { text-align: center; padding: 3rem 1rem; color: var(--suave); }
+.vacio { color: var(--suave); text-align: center; padding: 1.5rem 0; }
+.publica h1 { font-size: 2rem; margin: 1.5rem 0; }
+
+.encabezado { display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+  padding: .75rem 1rem; background: var(--tarjeta); border-bottom: 1px solid var(--borde); }
+.logo { font-weight: 700; color: var(--texto); text-decoration: none; }
+.encabezado-der { display: flex; align-items: center; gap: .75rem; }
+.correo { color: var(--suave); font-size: .85rem; }
+@media (max-width: 520px) { .correo { display: none; } }
+
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px;
+  padding: 1rem; margin: 1rem 0; }
+.tarjeta-cab { display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.contenido { white-space: pre-wrap; margin: .75rem 0; }
+
+input, textarea, select { width: 100%; padding: .6rem .7rem; border: 1px solid var(--borde);
+  border-radius: 8px; background: var(--fondo); color: var(--texto); font: inherit; margin-top: .25rem; }
+label { display: block; margin: .75rem 0; font-size: .9rem; }
+
+button { padding: .55rem .9rem; border: 0; border-radius: 8px; background: var(--primario);
+  color: #fff; font: inherit; cursor: pointer; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.btn-sec { background: transparent; color: var(--texto); border: 1px solid var(--borde); }
+.btn-peligro { background: transparent; color: var(--peligro); border: 1px solid var(--peligro); }
+.enlace { background: none; color: var(--primario); padding: 0; word-break: break-all; text-align: left; }
+
+.acciones { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.etiqueta { display: inline-block; margin-left: .5rem; padding: .1rem .5rem; border-radius: 99px;
+  background: var(--borde); color: var(--suave); font-size: .75rem; }
+.error { color: var(--peligro); } .info { color: var(--primario); }
+.volver { color: var(--suave); text-decoration: none; font-size: .9rem; }
+
+.barra-superior { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: .5rem 0; }
+.compartir { display: grid; gap: .6rem; }
+.compartir input { margin: 0; }
+.barra-cliente { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap;
+  background: var(--primario); color: #fff; padding: .6rem .9rem; border-radius: 10px; font-size: .9rem; }
+.barra-cliente .btn-sec { color: #fff; border-color: #ffffff88; }
+
+.lista-equipos { display: grid; gap: .75rem; margin: 1rem 0; }
+.equipo { display: flex; justify-content: space-between; align-items: center; margin: 0;
+  text-decoration: none; color: inherit; }
+.dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 640px) { .dos-columnas { grid-template-columns: 1fr; } }
+.dos-columnas form { display: grid; gap: .6rem; }
+
+.comentarios { border-top: 1px solid var(--borde); padding-top: .75rem; margin-top: .75rem; }
+.comentario { padding: .4rem 0; } .comentario p { margin: .1rem 0 0; white-space: pre-wrap; }
+.form-comentario { display: flex; gap: .5rem; margin-top: .5rem; } .form-comentario input { margin: 0; }
+
+.auth { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+.auth form { width: 100%; max-width: 380px; display: grid; gap: .25rem; }
+
+.modal-fondo { position: fixed; inset: 0; background: #0008; display: grid; place-items: center; padding: 1rem; z-index: 10; }
+.modal { background: var(--tarjeta); border-radius: 12px; padding: 1.25rem; width: 100%; max-width: 560px;
+  max-height: 90vh; overflow: auto; }
+.modal .acciones { justify-content: flex-end; margin-top: 1rem; }
